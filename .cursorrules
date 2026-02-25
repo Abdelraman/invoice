@@ -1,0 +1,54 @@
+# Cursor Rules
+
+## Terminal Commands
+
+All terminal commands MUST be executed using:
+orb <command>
+
+Never run php, composer, npm, node, artisan directly.
+
+Always wrap commands like:
+orb php artisan migrate
+orb composer install
+orb npm run dev
+orb node --version
+
+## JavaScript Asset Management Rule (STRICT)
+
+### ❌ Forbidden
+NEVER use Blade script stacks or inline script pushes, including but not limited to:
+
+@push('scripts')
+<script src="{{ asset('...') }}"></script>
+@endpush
+
+
+❌ Any direct JS inclusion inside Blade views is strictly prohibited.
+
+---
+
+### ✅ Required Approach (Vite Only)
+
+All newly created JavaScript files MUST be imported into the appropriate Vite entry file.
+
+#### Project-dependent entry files:
+
+- If the project has an **Admin panel**, use:
+  resources/js/admin/app.js
+
+- If the project has a **Nursery panel**, use:
+  resources/js/nursery/app.js
+
+⚠️ The correct entry file depends on the project structure and MUST be detected before importing.
+
+---
+
+### 📂 File Placement Rules
+
+- Admin-related JS files:
+  resources/js/admin/**
+
+- Nursery-related JS files:
+  resources/js/nursery/**
+
+---
